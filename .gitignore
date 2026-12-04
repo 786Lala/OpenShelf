@@ -1,0 +1,6 @@
+# Agent workspace skills (local to Antigravity, not deployed to GitHub Pages)
+.agents/
+
+# OS noise
+.DS_Store
+Thumbs.db
