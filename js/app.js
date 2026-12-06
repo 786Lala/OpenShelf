@@ -21,7 +21,6 @@ import {
   topicEmojiHtml,
 } from "./quiz.js";
 import { initChatWidget, openAdvisorWithPrompt } from "./chat.js";
-import { initBackground } from "./bg.js";
 import {
   renderUniverseView,
   mountUniverseView,
@@ -115,24 +114,21 @@ function resCard(r) {
 
 function home() {
   const s = stat(RESOURCES);
-  const tk = TK.concat(TK)
-    .map((t) => `<span>${t}</span>`)
-    .join("");
+  const folioItems = TK.map((t) => `<div class="folio-item">${t}</div>`).join("");
   return (
-    `<a class="ann mono" href="#/quiz">NEW · Course Quiz Generator &amp; Free In-Browser AI Study Advisor — test your skills or ask for a study roadmap →</a>` +
-    `<section class="hero"><div><span class="pill mono">OPEN LEARNING LIBRARY · SDG 4 &amp; 10</span>` +
+    `<a class="ann" href="#/quiz"><span class="ann-tag mono">NEW</span><span>Course Quiz Generator &amp; Free In-Browser AI Study Advisor — test your skills or ask for a study roadmap →</span></a>` +
+    `<section class="hero"><div><p class="folio-kicker mono">Open Learning Library · UN SDG 4 &amp; 10</p>` +
     `<h1>Same age. <em>Unequal chances.</em></h1><p class="lead">Seven in ten 10-year-olds in low and middle income countries can’t read a simple text. OpenShelf puts free learning in one place, so anyone can start.</p>` +
     `<div class="acts"><a class="btn" href="#/explore">Open the library →</a><a class="btn o" href="#/quiz">Generate a quiz</a></div>` +
     `<p class="mono" style="margin-top:18px">No account. No cloud. Your progress &amp; local AI stay in this browser.</p></div>` +
-    `<div class="tilt"><div class="mono">Reading at age 10 · World Bank</div><h3>Who can read, and who can’t.</h3>${lpBars()}` +
-    `<p class="mono" style="margin:14px 0 0">Share of 10-year-olds who can’t read and understand a simple text.</p><p class="mono" style="margin:6px 0 0">Your progress on the shelf: ${s.p}%</p></div></section>` +
-    `<div class="tk" aria-label="Key global education statistics"><div class="tkin">${tk}</div></div>` +
-    `<div class="src mono"><span style="font:500 .75rem JetBrains Mono,monospace">DATA FROM</span><span>World Bank</span><span>UNESCO</span><span>OECD PISA</span><span>UNICEF</span><span>ITU</span></div>` +
-    `<section class="sec"><div class="band"><div><b data-n="${RESOURCES.length}" data-s="">${RESOURCES.length}</b><p>curated free resources</p></div><div><b data-n="${LEVELS.length}" data-s="">${LEVELS.length}</b><p>education levels, junior high to PhD</p></div><div><b data-n="${TOPICS.length}" data-s="">${TOPICS.length}</b><p>subject areas</p></div><div><b data-n="0" data-s="">0</b><p>accounts needed</p></div><div><b>$0</b><p>cost to use</p></div></div></section>` +
+    `<figure class="plate"><figcaption class="plate-cap mono">Figure 1 · World Bank — Reading at age 10</figcaption><h3>Who can read, and who can’t.</h3>${lpBars()}` +
+    `<p class="plate-note">Share of 10-year-olds who cannot read and understand a simple text.</p><p class="mono" style="margin:8px 0 0">Your progress on the shelf: ${s.p}%</p></figure></section>` +
+    `<section class="folio-strip" aria-label="Key global education statistics"><div class="folio-head mono"><span>KEY EMPIRICAL INDICATORS</span><span>World Bank · UNESCO · OECD PISA · UNICEF · ITU</span></div><div class="folio-grid">${folioItems}</div></section>` +
+    `<section class="sec sec-plain"><div class="band"><div><b data-n="${RESOURCES.length}" data-s="">${RESOURCES.length}</b><p>curated free resources</p></div><div><b data-n="${LEVELS.length}" data-s="">${LEVELS.length}</b><p>education levels, junior high to PhD</p></div><div><b data-n="${TOPICS.length}" data-s="">${TOPICS.length}</b><p>subject areas</p></div><div><b data-n="0" data-s="">0</b><p>accounts needed</p></div><div><b>$0</b><p>cost to use</p></div></div></section>` +
     `<section class="sec"><h2>Our <em>mission</em></h2><p>Make good free learning easy to find, and show the evidence for why it matters.</p><div class="g">` +
-    `<div class="tile"><span class="mono">01</span><h3>Curate</h3><span>One shelf of free resources sorted by level and topic, so finding the right course takes minutes.</span></div>` +
-    `<div class="tile"><span class="mono">02</span><h3>Practice &amp; guide</h3><span>Generate topic quizzes from any course and ask our free Study Advisor for a step-by-step path from scratch.</span></div>` +
-    `<div class="tile"><span class="mono">03</span><h3>Open</h3><span>Free to use, with sources cited and room for anyone to suggest corrections.</span></div></div></section>` +
+    `<div class="tile"><span class="mono">I.</span><h3>Curate</h3><span>One shelf of free resources sorted by level and topic, so finding the right course takes minutes.</span></div>` +
+    `<div class="tile"><span class="mono">II.</span><h3>Practice &amp; guide</h3><span>Generate topic quizzes from any course and ask our free Study Advisor for a step-by-step path from scratch.</span></div>` +
+    `<div class="tile"><span class="mono">III.</span><h3>Open</h3><span>Free to use, with sources cited and room for anyone to suggest corrections.</span></div></div></section>` +
     `<section class="sec"><h2>Coverage <em>matrix</em></h2><p>How many resources sit at each level and topic. Empty cells are gaps we are still filling.</p>${matrix()}</section>` +
     `<section class="sec"><h2>How we <em>choose</em></h2><div class="g"><div class="tile"><h3>Free to start</h3><span>You should not have to pay to begin.</span></div><div class="tile"><h3>Reputable</h3><span>Universities, public institutions and well-known open projects.</span></div><div class="tile"><h3>Level-labelled</h3><span>Every resource is tagged by level and topic.</span></div><div class="tile"><h3>Honest about gaps</h3><span>The matrix above shows what is still missing.</span></div></div></section>` +
     `<section class="sec"><h2>The <em>evidence</em></h2><p>Open reports and research behind the project.</p><div class="g" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${RES.slice(0, 3).map(resCard).join("")}</div><p style="margin-top:16px"><a class="btn o" href="#/research">Open the research library →</a></p></section>` +
@@ -169,8 +165,8 @@ function srHtml() {
 
 function explore() {
   return (
-    `<section class="sec" style="padding-bottom:0">` +
-    `<div class="exp-bar"><input class="sb" id="sq" type="search" placeholder="Search every resource or topic…" value="${esc(sq)}" aria-label="Search every resource"><a class="btn o exp-uni-btn" href="#/universe">🌌 Explore in Skill Universe</a></div>` +
+    `<section class="crumb"><h1>Explore the <em>library</em></h1><p class="note" style="margin-top:8px">Search all ${RESOURCES.length} free courses by title, topic, or syllabus module, or browse by level and discipline.</p>` +
+    `<div class="exp-bar" style="margin-top:18px"><input class="sb" id="sq" type="search" placeholder="Search every resource or topic…" value="${esc(sq)}" aria-label="Search every resource"><a class="btn o exp-uni-btn" href="#/universe">🌌 Explore in Skill Universe</a></div>` +
     `<ul class="rows" id="sr" style="padding:14px 0 0">${srHtml()}</ul></section>` +
     `<section class="sec"><h2>Start with your <em>level.</em></h2><p>Studying advanced algebra? Go straight to Undergraduate and find it there.</p><div class="g">` +
     LEVELS.map((l) => {
@@ -548,44 +544,6 @@ function post(keep) {
     });
   }
 
-  if (!rm && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (es) => {
-        es.forEach((e) => {
-          if (e.isIntersecting) {
-            const el = e.target;
-            el.classList.add("in");
-            io.unobserve(el);
-            setTimeout(() => {
-              el.classList.remove("rv", "in");
-            }, 1300);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    q(".tile,.row,.facts>div,.pp>div,.sec>h2,.sec>p,.calc,.pan,.stat,.nw").forEach((el, n) => {
-      el.classList.add("rv");
-      el.style.setProperty("--d", (n % 6) * 0.06 + "s");
-      io.observe(el);
-    });
-  }
-
-  if (!rm) {
-    q("[data-n]").forEach((b) => {
-      const n = parseFloat(b.dataset.n);
-      const sf = b.dataset.s;
-      const d = b.dataset.n.indexOf(".") > -1 ? 1 : 0;
-      let t0 = null;
-      (function f(t) {
-        if (t0 === null) t0 = t;
-        const p = Math.min((t - t0) / 1300, 1);
-        b.textContent = (n * (1 - Math.pow(1 - p, 3))).toFixed(d) + sf;
-        if (p < 1) requestAnimationFrame(f);
-      })(performance.now());
-    });
-  }
-
   const ci = document.getElementById("ci");
   if (ci && !keep) ci.focus({ preventScroll: true });
 }
@@ -722,6 +680,5 @@ app.addEventListener("input", (e) => {
 });
 
 // Boot application
-initBackground();
 initChatWidget({ getDoneMap: () => done });
 route();
