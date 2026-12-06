@@ -1307,7 +1307,7 @@ export function mountUniverseView(container, callbacks = {}) {
 
       // Crisp white star label with pitch-space contrast halo
       const labelY = n.y + Math.max(r, 4.5) + (qInfo ? 19 : 13);
-      ctx.font = `${isDone || isHovered || isSelected ? "600" : "500"} 11.5px "Plus Jakarta Sans", system-ui, sans-serif`;
+      ctx.font = `${isDone || isHovered || isSelected ? "600" : "500"} 11.5px "Source Sans 3", system-ui, sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       ctx.lineWidth = 3.5;

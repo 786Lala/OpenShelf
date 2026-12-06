@@ -1,5 +1,7 @@
-# Agent workspace skills (local to Antigravity, not deployed to GitHub Pages)
+# Local agent skills, hooks, and config (not deployed to GitHub Pages)
 .agents/
+.codex/
+.impeccable/
 
 # OS noise
 .DS_Store

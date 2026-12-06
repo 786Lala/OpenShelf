@@ -90,7 +90,7 @@ function fbUrl() {
 }
 
 function fbBand() {
-  return `<section class="fb"><span class="mono" style="color:#9fb8a8">FEEDBACK</span><h2 style="margin:8px 0 12px">Help us make it <em style="color:#9fd1b3">better.</em></h2><p>Found a broken link, a resource at the wrong level, or something we should add? Send a note and we will review it.</p><a class="btn" href="${fbUrl()}" target="_blank" rel="noopener">Send feedback →</a></section>`;
+  return `<section class="fb"><h2>Help us make it <em>better.</em></h2><p>Found a broken link, a resource at the wrong level, or something we should add? Send a note and we will review it.</p><a class="btn" href="${fbUrl()}" target="_blank" rel="noopener">Send feedback →</a></section>`;
 }
 
 function matrix() {
@@ -102,7 +102,7 @@ function matrix() {
     h += `<div class="h">${topicEmojiHtml(t[0], "inline")}<span>${t[1]}</span></div>`;
     LEVELS.forEach((l) => {
       const n = RESOURCES.filter((r) => r.t === t[0] && r.l.indexOf(l[0]) > -1).length;
-      h += `<a href="#/level/${l[0]}" style="background:rgba(43,89,66,${n ? Math.min(0.12 + n * 0.15, 0.9) : 0.05});color:${n > 4 ? "#fff" : "var(--ink)"}" aria-label="${t[1]}, ${l[1]}: ${n} resources">${n || "–"}</a>`;
+      h += `<a href="#/level/${l[0]}" style="background:rgba(27,77,55,${n ? Math.min(0.12 + n * 0.15, 0.9) : 0.05});color:${n > 4 ? "#fff" : "var(--ink)"}" aria-label="${t[1]}, ${l[1]}: ${n} resources">${n || "–"}</a>`;
     });
   });
   return `<div style="overflow-x:auto">${h}</div></div>`;
@@ -117,18 +117,18 @@ function home() {
   const folioItems = TK.map((t) => `<div class="folio-item">${t}</div>`).join("");
   return (
     `<a class="ann" href="#/quiz"><span class="ann-tag mono">NEW</span><span>Course Quiz Generator &amp; Free In-Browser AI Study Advisor — test your skills or ask for a study roadmap →</span></a>` +
-    `<section class="hero"><div><p class="folio-kicker mono">Open Learning Library · UN SDG 4 &amp; 10</p>` +
+    `<section class="hero"><div>` +
     `<h1>Same age. <em>Unequal chances.</em></h1><p class="lead">Seven in ten 10-year-olds in low and middle income countries can’t read a simple text. OpenShelf puts free learning in one place, so anyone can start.</p>` +
     `<div class="acts"><a class="btn" href="#/explore">Open the library →</a><a class="btn o" href="#/quiz">Generate a quiz</a></div>` +
-    `<p class="mono" style="margin-top:18px">No account. No cloud. Your progress &amp; local AI stay in this browser.</p></div>` +
-    `<figure class="plate"><figcaption class="plate-cap mono">Figure 1 · World Bank — Reading at age 10</figcaption><h3>Who can read, and who can’t.</h3>${lpBars()}` +
-    `<p class="plate-note">Share of 10-year-olds who cannot read and understand a simple text.</p><p class="mono" style="margin:8px 0 0">Your progress on the shelf: ${s.p}%</p></figure></section>` +
-    `<section class="folio-strip" aria-label="Key global education statistics"><div class="folio-head mono"><span>KEY EMPIRICAL INDICATORS</span><span>World Bank · UNESCO · OECD PISA · UNICEF · ITU</span></div><div class="folio-grid">${folioItems}</div></section>` +
+    `<p class="mono" style="margin-top:18px">UN SDG 4 &amp; 10 · No account, no cloud — your progress &amp; local AI stay in this browser.</p></div>` +
+    `<figure class="plate"><h3>Who can read, and who can’t.</h3>${lpBars()}` +
+    `<p class="plate-note">Share of 10-year-olds who cannot read and understand a simple text.</p><p class="mono" style="margin:8px 0 0">Your progress on the shelf: ${s.p}%</p><figcaption class="plate-cap mono">Figure 1 · World Bank — Reading at age 10</figcaption></figure></section>` +
+    `<section class="folio-strip" aria-label="Key global education statistics"><div class="folio-head mono"><strong>KEY EMPIRICAL INDICATORS</strong><span>World Bank · UNESCO · OECD PISA · UNICEF · ITU</span></div><div class="folio-grid">${folioItems}</div></section>` +
     `<section class="sec sec-plain"><div class="band"><div><b data-n="${RESOURCES.length}" data-s="">${RESOURCES.length}</b><p>curated free resources</p></div><div><b data-n="${LEVELS.length}" data-s="">${LEVELS.length}</b><p>education levels, junior high to PhD</p></div><div><b data-n="${TOPICS.length}" data-s="">${TOPICS.length}</b><p>subject areas</p></div><div><b data-n="0" data-s="">0</b><p>accounts needed</p></div><div><b>$0</b><p>cost to use</p></div></div></section>` +
     `<section class="sec"><h2>Our <em>mission</em></h2><p>Make good free learning easy to find, and show the evidence for why it matters.</p><div class="g">` +
-    `<div class="tile"><span class="mono">I.</span><h3>Curate</h3><span>One shelf of free resources sorted by level and topic, so finding the right course takes minutes.</span></div>` +
-    `<div class="tile"><span class="mono">II.</span><h3>Practice &amp; guide</h3><span>Generate topic quizzes from any course and ask our free Study Advisor for a step-by-step path from scratch.</span></div>` +
-    `<div class="tile"><span class="mono">III.</span><h3>Open</h3><span>Free to use, with sources cited and room for anyone to suggest corrections.</span></div></div></section>` +
+    `<div class="tile"><h3>Curate</h3><span>One shelf of free resources sorted by level and topic, so finding the right course takes minutes.</span></div>` +
+    `<div class="tile"><h3>Practice &amp; guide</h3><span>Generate topic quizzes from any course and ask our free Study Advisor for a step-by-step path from scratch.</span></div>` +
+    `<div class="tile"><h3>Open</h3><span>Free to use, with sources cited and room for anyone to suggest corrections.</span></div></div></section>` +
     `<section class="sec"><h2>Coverage <em>matrix</em></h2><p>How many resources sit at each level and topic. Empty cells are gaps we are still filling.</p>${matrix()}</section>` +
     `<section class="sec"><h2>How we <em>choose</em></h2><div class="g"><div class="tile"><h3>Free to start</h3><span>You should not have to pay to begin.</span></div><div class="tile"><h3>Reputable</h3><span>Universities, public institutions and well-known open projects.</span></div><div class="tile"><h3>Level-labelled</h3><span>Every resource is tagged by level and topic.</span></div><div class="tile"><h3>Honest about gaps</h3><span>The matrix above shows what is still missing.</span></div></div></section>` +
     `<section class="sec"><h2>The <em>evidence</em></h2><p>Open reports and research behind the project.</p><div class="g" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${RES.slice(0, 3).map(resCard).join("")}</div><p style="margin-top:16px"><a class="btn o" href="#/research">Open the research library →</a></p></section>` +
