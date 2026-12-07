@@ -90,7 +90,7 @@ function fbUrl() {
 }
 
 function fbBand() {
-  return `<section class="fb"><h2>Help us make it <em>better.</em></h2><p>Found a broken link, a resource at the wrong level, or something we should add? Send a note and we will review it.</p><a class="btn" href="${fbUrl()}" target="_blank" rel="noopener">Send feedback →</a></section>`;
+  return `<section class="fb"><h2>Help us make it <em>better.</em></h2><p>Found a broken link, a resource at the wrong level, or something we should add? Send a note and we will review it.</p><a class="btn" href="${fbUrl()}" target="_blank" rel="noopener">Send feedback <span class="btn-arr" aria-hidden="true">→</span></a></section>`;
 }
 
 function matrix() {
@@ -119,7 +119,7 @@ function home() {
     `<a class="ann" href="#/quiz"><span class="ann-tag mono">NEW</span><span>Course Quiz Generator &amp; Free In-Browser AI Study Advisor — test your skills or ask for a study roadmap →</span></a>` +
     `<section class="hero"><div>` +
     `<h1>Same age. <em>Unequal chances.</em></h1><p class="lead">Seven in ten 10-year-olds in low and middle income countries can’t read a simple text. OpenShelf puts free learning in one place, so anyone can start.</p>` +
-    `<div class="acts"><a class="btn" href="#/explore">Open the library →</a><a class="btn o" href="#/quiz">Generate a quiz</a></div>` +
+    `<div class="acts"><a class="btn" href="#/explore">Open the library <span class="btn-arr" aria-hidden="true">→</span></a><a class="btn o" href="#/quiz">Generate a quiz</a></div>` +
     `<p class="mono" style="margin-top:18px">UN SDG 4 &amp; 10 · No account, no cloud — your progress &amp; local AI stay in this browser.</p></div>` +
     `<figure class="plate"><h3>Who can read, and who can’t.</h3>${lpBars()}` +
     `<p class="plate-note">Share of 10-year-olds who cannot read and understand a simple text.</p><p class="mono" style="margin:8px 0 0">Your progress on the shelf: ${s.p}%</p><figcaption class="plate-cap mono">Figure 1 · World Bank — Reading at age 10</figcaption></figure></section>` +
@@ -131,7 +131,7 @@ function home() {
     `<div class="tile"><h3>Open</h3><span>Free to use, with sources cited and room for anyone to suggest corrections.</span></div></div></section>` +
     `<section class="sec"><h2>Coverage <em>matrix</em></h2><p>How many resources sit at each level and topic. Empty cells are gaps we are still filling.</p>${matrix()}</section>` +
     `<section class="sec"><h2>How we <em>choose</em></h2><div class="g"><div class="tile"><h3>Free to start</h3><span>You should not have to pay to begin.</span></div><div class="tile"><h3>Reputable</h3><span>Universities, public institutions and well-known open projects.</span></div><div class="tile"><h3>Level-labelled</h3><span>Every resource is tagged by level and topic.</span></div><div class="tile"><h3>Honest about gaps</h3><span>The matrix above shows what is still missing.</span></div></div></section>` +
-    `<section class="sec"><h2>The <em>evidence</em></h2><p>Open reports and research behind the project.</p><div class="g" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${RES.slice(0, 3).map(resCard).join("")}</div><p style="margin-top:16px"><a class="btn o" href="#/research">Open the research library →</a></p></section>` +
+    `<section class="sec"><h2>The <em>evidence</em></h2><p>Open reports and research behind the project.</p><div class="g" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${RES.slice(0, 3).map(resCard).join("")}</div><p style="margin-top:16px"><a class="btn o" href="#/research">Open the research library <span class="btn-arr" aria-hidden="true">→</span></a></p></section>` +
     `<section class="sec"><h2>Who it’s <em>for</em></h2><div class="g"><div class="tile"><h3>Students</h3><span>Find what to study next at your level and quiz yourself on course topics.</span></div><div class="tile"><h3>Teachers</h3><span>Point learners to free, trusted material.</span></div><div class="tile"><h3>Self-learners</h3><span>Start from zero, with a Study Advisor and no account required.</span></div></div></section>` +
     `<section class="sec" id="how"><h2>How it <em>works</em></h2><p>Three steps, no sign-up.</p><div class="g">` +
     `<div class="tile"><h3>1. Pick a level or ask AI</h3><span>Browse junior high to PhD, or ask the floating Study Advisor what to take from scratch.</span></div>` +
@@ -573,8 +573,14 @@ function route(keep) {
     k = "explore";
   }
 
-  document.body.classList.toggle("universe-mode", k === "universe");
+  const isUniverse = k === "universe";
+  document.body.classList.toggle("universe-mode", isUniverse);
+  app.classList.remove("view-enter");
   app.innerHTML = html;
+  if (!keep && !isUniverse && !RM) {
+    void app.offsetWidth;
+    app.classList.add("view-enter");
+  }
 
   if (k === "quiz") {
     mountQuizView(app, {
@@ -676,6 +682,12 @@ app.addEventListener("input", (e) => {
     sq = e.target.value;
     const sr = document.getElementById("sr");
     if (sr) sr.innerHTML = srHtml();
+  }
+});
+
+app.addEventListener("animationend", (e) => {
+  if (e.target === app && e.animationName === "view-enter") {
+    app.classList.remove("view-enter");
   }
 });
 
