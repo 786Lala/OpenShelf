@@ -120,7 +120,6 @@ function home() {
     `<section class="hero"><div>` +
     `<h1>Same age. <em>Unequal chances.</em></h1><p class="lead">Seven in ten 10-year-olds in low and middle income countries can’t read a simple text. OpenShelf puts free learning in one place, so anyone can start.</p>` +
     `<div class="acts"><a class="btn" href="#/explore">Open the library <span class="btn-arr" aria-hidden="true">→</span></a><a class="btn o" href="#/quiz">Generate a quiz</a></div>` +
-    `<p class="mono" style="margin-top:18px">UN SDG 4 &amp; 10 · No account, no cloud — your progress &amp; local AI stay in this browser.</p></div>` +
     `<figure class="plate"><h3>Who can read, and who can’t.</h3>${lpBars()}` +
     `<p class="plate-note">Share of 10-year-olds who cannot read and understand a simple text.</p><p class="mono" style="margin:8px 0 0">Your progress on the shelf: ${s.p}%</p><figcaption class="plate-cap mono">Figure 1 · World Bank — Reading at age 10</figcaption></figure></section>` +
     `<section class="folio-strip" aria-label="Key global education statistics"><div class="folio-head mono"><strong>KEY EMPIRICAL INDICATORS</strong><span>World Bank · UNESCO · OECD PISA · UNICEF · ITU</span></div><div class="folio-grid">${folioItems}</div></section>` +
